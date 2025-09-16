@@ -1,0 +1,531 @@
+#principal-container
+{
+    background-image: url('/images/backgroundImage.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed;     
+    overflow: hidden;
+    min-height: 100vh;                
+    width: 100%;                     
+    
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.head-btn-container
+{
+    
+    position: absolute;
+    height: auto;
+    right: 0;
+    display: flex;
+    justify-content: space-evenly;
+    width: 30%;
+    margin: 0 0 0 10px;
+}
+
+.btn-head
+{
+    height: 100px;
+    width: 100px;
+
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border: none;
+}
+#head-home-container
+{
+    
+    position: relative;
+    height: 200px;
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%)
+
+}
+
+#btn-show-chat
+{
+
+    background-image: url("/images/logoChat.png");
+    
+}
+
+#btn-show-rank
+{
+    
+
+    background-image: url("/images/rankingLogo.png");
+    
+}
+
+#btn-show-options
+{
+
+    background-image: url("/images/optionsLogo.png");
+    
+}
+
+
+
+
+
+
+
+
+h1
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-top: 0;
+    font-size: clamp(2.5rem, 5vw, 6rem);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+h2
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-top: 0;
+    font-size: 55px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+#logo-games-container
+{
+    
+    height: 800px;
+    margin-top: 75px;
+    flex-direction: column;
+    margin-bottom: -135px;
+   
+   
+}
+
+#btn-options-container
+{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+
+.btn-game-options
+{
+    height: 300px;
+    width: 300px;
+    background-color: rgb(0, 0, 0, 0.85);
+    border: none;
+    border-radius: 20px;
+}
+
+.btn-game-options:hover
+{
+    background-color: black;
+}
+
+
+img
+{
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+}
+
+
+#chat-container
+{
+    height: 500px;
+    width: 800px;
+    background-color: rgb(0, 0, 0, 0.75);
+    position: absolute;
+    border-radius: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#head-chat-container
+{
+    display: flex;
+}
+
+#btn-close-chat
+{
+    width: 10%;
+    border: none;
+    background-color: transparent;
+    color: #9BD7F3;
+    font-weight: 800;
+    font-size: 30px;
+    border-bottom: 2px solid #9BD7F3;
+}
+
+#title-chat
+{
+    padding-left: 70px;
+    width: 90%;
+    border-bottom: 2px solid lightblue;
+    margin-bottom: 0px;
+}
+
+#messages-container
+{
+    
+    border-bottom: 2px solid lightblue;
+    height: 75%;
+    margin-top: 0px;
+    overflow-y: scroll;
+
+
+    scrollbar-width: none; 
+   
+    display: flex;
+    flex-direction: column;
+}
+
+#container-input-btn-chat
+{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    border-radius: 20px;
+   
+}
+
+#input-chat
+{
+    width: 70%;
+    height: 50px;
+    margin: 3px 0;
+    border-radius: 20px ;
+    padding-left: 10px;
+    background-color: transparent;
+    border: 2px solid lightblue;
+    color: lightblue;
+    font-size: 20px ;
+}
+
+
+#btn-send-message
+{
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: none;
+    margin-left: 30px;
+    background-image: url('/images/botonEnviar.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+button:hover
+{
+    cursor: pointer;
+}
+
+#input-chat:focus
+{
+    outline: none;
+}
+
+#message-container
+{ 
+    
+    margin: 5px 10px;
+    
+ 
+    font-size: 14px;
+   
+    width: 200px; 
+    white-space: pre-wrap; 
+    display: inline-block;
+    word-wrap: break-word;
+   
+}
+
+
+.mensaje-usuario 
+{
+    align-self: flex-end;
+    background-color: #9BD7F3;
+    position: relative;
+    border-radius: 10px 10px 0 10px;
+  
+}
+
+.mensaje-otro {
+    align-self: flex-start;
+    background-color: #9BD7F3;
+    position: relative;
+    border-radius: 10px 10px 10px 0;
+
+}
+
+#p-message-date
+{
+    
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin-bottom: 0;
+    margin-right: 5px;
+}
+
+#p-user-name
+{
+    text-align: center;
+    width: 100%;
+  
+    margin: 0 ;
+    font-size: 18px;
+    border-bottom: 1px solid black;
+}
+
+
+#p-message
+{
+    padding-left: 5px;
+    font-size: 20px;
+}
+
+p
+{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+.app-juego
+{
+    margin-top: 50px;
+}
+
+
+#ranking-container
+{
+    height: 700px;
+    width: 700px;
+    background-color: rgb(0, 0, 0, 0.7);
+    margin: 0 auto;
+    border-radius: 20px;
+}
+
+#head-ranking-container
+{
+    
+    
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease, padding 0.5s ease;
+    padding: 0 0;
+    overflow: hidden;
+
+}
+
+
+
+.option-select
+{
+    text-align: center;
+    width: 100%;
+   
+    font-size: 30px;
+    background-color: black;
+    color: lightblue;
+    border: none;
+}
+
+
+
+#head-ranking-container.visible {
+  max-height: 500px; 
+}
+
+
+.option-select:hover
+{
+    color: white;
+}
+
+
+.p-ranking
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    font-size: 30px;
+    margin: 0;
+}
+.score
+{
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 2px solid lightblue;
+}
+
+#options-container-logout
+{
+    height: 200px;
+    width: 200px;
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background-color: rgb(0, 0, 0, 0.85);
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+
+.btn-options-logout
+{
+    height: 55px;
+    color: lightblue;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 25px;
+    background-color: transparent;
+    border: none;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.btn-options-logout:hover
+{
+    color: white;
+    background-color: black;
+    
+}
+
+#encuesta-container
+{
+    height: 800px;
+    width: 600px;
+    background-color: rgb(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    margin: -70px auto;
+    border-radius: 20px;
+}
+
+#encuesta-container form
+{
+    margin: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    
+}
+
+#encuesta-container form label
+{
+    color: white;
+    font-size: 20px;
+    margin: 5px;
+}
+
+.inputs-form
+{
+    height: 45px;
+    padding-left: 5px;
+    border-radius: 10px;
+    width: 500px;
+    margin: 5px;
+    border: none;
+}
+
+.inputs-form:focus
+{
+    outline: none;
+}
+
+#btn-send-form
+{
+    height: 55px;
+    border-radius: 20px;
+    background-color: #2CAAF1;
+}
+
+button
+{
+    border: none;
+}
+
+#message-form-error-container
+{
+    height: 300px;
+    width: 600px;
+    background-color: black;
+   
+    position: absolute;
+    
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#message-form-error-container button
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 40px;
+    width: 40px;
+    background-color: transparent;
+    font-weight: 800;
+    border: none;
+    font-size: 30px;
+    color: white;
+}
+
+#message-form-error-container  p
+{
+    color: white;
+    text-align: center;
+    margin-top: 100px;
+
+}
+
+@media (max-width: 1300px)
+{
+ 
+
+   .head-btn-container
+   {
+   
+    
+   }
+
+   .btn-head
+   {
+        height: 70px;
+        width: 70px;
+   }
+
+   .btn-game-options
+   {
+
+        height: 190px;
+        width: 190px; 
+   }
+}

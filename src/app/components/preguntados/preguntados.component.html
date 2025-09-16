@@ -1,0 +1,21 @@
+<div id = "principal-container">
+    <div id = "game-container" >
+        <h1 *ngIf = "!showSpinner">PREGUNTADOS</h1>
+        <p *ngIf = "!showSpinner">¿Qué pokémon es?</p>
+        <p id = "p-puntaje">PUNTAJE: {{puntaje}}</p>
+        <p id = "p-vidas">VIDAS:{{vidas}}</p>
+        <div id = "img-container" *ngIf = "!showSpinner">
+            <h2 id = "name-pokemon" *ngIf = "!showSpinner"></h2>
+            <img [src] = "pokemonAdivinar.img" id = "img-pokemon" *ngIf = "!showSpinner">
+        </div>
+        <div id = "btn-options-container" *ngIf = "!showSpinner">
+           
+            <button class="btn-options" (click) = "jugarPreguntados(listPokemonesAdivinar[0].name)">{{listPokemonesAdivinar[0].name}}</button>
+            <button class="btn-options" (click) = "jugarPreguntados(listPokemonesAdivinar[1].name)">{{listPokemonesAdivinar[1].name}}</button>
+            <button class="btn-options" (click) = "jugarPreguntados(listPokemonesAdivinar[2].name)">{{listPokemonesAdivinar[2].name}}</button>
+
+        </div>
+
+        <div class="spinner" *ngIf = "showSpinner"></div>
+    </div>
+</div>

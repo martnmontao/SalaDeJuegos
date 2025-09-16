@@ -1,0 +1,61 @@
+<div id = "principal-container" (click) = "jump()">
+    <div id = "game-container"[ngStyle] = "{
+            'background-size' : container_width+'px' + container_height+'px',
+            'width': container_width+'px',
+            'height' : container_height+'px'
+        }">
+        <div id = "flappy-bird-container">
+            <div id = "screen-menu" *ngIf = "!gameStarted">
+                <div class = "game-over-screen" *ngIf = "!gameOver">
+                    <img src="/images/flappy-bird-flying.gif" id = "gif-bird-flying">
+                    <p >Flappy Bird</p>
+                </div>
+                <div class = "game-over-screen" *ngIf = "gameOver">
+                    <img src="/images/flappy-bird-flying.gif" id = "gif-bird-flying">
+                    <p >Juego finalizado</p>
+                    <p>Puntaje: {{score}}</p>
+                </div>
+                <div id = "btn-options-container">
+                    <button class = "btn-game btn-start-game" (click) = "startGame()"></button>
+                    <button class = "btn-game btn-play-music" (click) = "startSong()"><img [src]="imagenMusic"></button>
+                </div>
+            </div>
+            <div id = "game-started-container" *ngIf = "gameStarted">
+                <div class = "score">
+                    {{score}}
+                </div>
+
+                <div id = "bird-character"  [ngStyle]="{
+                width: bird_width + 'px',
+                height: bird_height + 'px',
+                top: bird_position + 'px'
+                }">
+
+                </div>
+
+                <div class = "obstacle"   [ngStyle]="{
+                    width: obstacle_width + 'px',
+                    height: obstacle_height + 'px',
+                    left: obstacle_position + 'px',
+                    top: '0px',
+                    transform: 'rotate(0deg)'
+                }">
+                    
+                </div>
+
+                <div class="obstacle"  [ngStyle]="{
+                    width: obstacle_width + 'px',
+                    height: container_height - obstacle_gap - obstacle_height + 'px',
+                    left: obstacle_position + 'px',
+                    top:  container_height - (obstacle_height + (container_height - obstacle_gap - obstacle_height)) + 'px',
+                    transform: 'rotate(180deg)'
+                    
+                }">
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,195 @@
+#principal-container
+{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+
+
+}
+
+#game-container
+{
+
+    background-color: rgb(0, 0, 0, 0.8);
+    margin-bottom: 135px;    
+    position: relative;
+    border-radius: 20px;
+ 
+   
+   
+}
+
+@font-face {
+  font-family: 'VCR OSD Mono';
+  
+  src: url('/fonts/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf') format('truetype');
+}
+
+#flappy-bird-container
+{
+    height: 100%;
+    
+    font-family: 'VCR OSD Mono', monospace;
+    background-image: url("/images/flappyBirdBackground.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 20px;
+    
+}
+
+
+#screen-menu
+{
+    display: flex;
+    align-items: center;
+
+    height: 70%;
+    flex-direction: column;  
+    animation: float 2s ease-in-out infinite;
+  -webkit-animation: float 2s ease-in-out infinite;
+}
+
+
+#gif-bird-flying
+{
+    height: 100px;
+    width: 100px;
+}
+
+.game-over-screen
+{
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  height: 550px;
+  width: 500px;
+  font-size: 50px;
+
+
+}
+
+
+
+.btn-game
+{
+    height: 75px;
+    width: 120px;
+    border-radius: 15px;
+    background-color: transparent;
+    border: none;
+}
+
+
+.btn-start-game
+{
+    
+    background-image: url("/images/playButton.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.btn-play-music
+{
+    margin-top: 7px;
+    background-color: #6FCF97;
+    height: 60px;
+    width: 80px;
+    border: 1px solid black;
+}
+
+
+#btn-options-container
+{
+    display: flex;
+
+
+    margin-top: -100px;
+}
+
+
+.btn-game img
+{
+    height: 45px;
+    width: 45px;
+}
+
+#bird-character
+{
+    position: absolute;
+    background-image: url("/images/flappy-bird-flying.gif");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    left: 100px;
+    rotate: -15deg;
+}
+
+
+.obstacle
+{
+   
+    position: relative;
+    background-image: url("/images/obstacle.png");
+    background-size: contain;
+    background-position: center;
+       
+    
+}
+
+.score
+{
+    position: absolute;
+    color: white;
+    font-family: 'VCR OSD Mono', monospace;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+}
+
+button
+{
+    cursor: pointer;
+    
+}
+
+
+p
+{
+    color: white;
+    margin: 0;
+}
+
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@-webkit-keyframes float
+{
+    0%
+    {
+        transform: translateY(0px);
+    }
+    50%
+    {
+        transform: translateY(-10px);
+    }
+    100%
+    {
+        transform: translateY(0px);
+    }
+}

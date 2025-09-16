@@ -1,0 +1,16 @@
+
+<div id = "principal-container">
+    <h1>SALA DE JUEGOS</h1>
+    <form id = "form">
+        <h2>REGÍSTRO</h2>
+        <input type="text" class="input-form" placeholder="Usuario" autocomplete="off"  [(ngModel)] = "user" name = "user">
+        <input type="text" class="input-form" placeholder="Correo electrónico" autocomplete="off"  [(ngModel)] = "email" name = "email">
+        <input type="password" class="input-form" placeholder="Contraseña" autocomplete="off"  [(ngModel)] = "password" name = "password">
+        <button id = "btn-login" (click) = "register()"><span class="gradiant-text-btn">REGISTRARSE</span></button>
+        <p id = "p-register">¿Ya tienes una cuenta?<a href="/login"> Inicia sesión.</a></p>
+    </form>
+    <div id = "message-form-error-container" *ngIf = "showMessageError">
+        <button (click) = "closeMessageError()">X</button>
+        <p>{{messageError}}</p>
+    </div>
+</div>

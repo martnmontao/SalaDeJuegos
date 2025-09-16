@@ -1,0 +1,36 @@
+#principal-container
+{
+      
+      padding: 20px;
+    
+}
+
+#about-me-container
+{
+    height: 350px;
+    padding: 40px;
+    background-color: rgb(0, 0, 0,0.8);
+    border-radius: 20px;
+    
+}
+
+img
+{
+   height: 350px;
+  width: 350px;
+  border-radius: 50%;
+  float: left;
+  shape-outside: circle();
+  clip-path: circle();
+  margin: 0 20px 20px 0;
+  shape-margin: 0px;
+}
+
+p {
+  
+  text-align: justify;
+    font-size: clamp(1rem, 2.2vw, 2rem);
+
+  color: lightblue;
+}
+

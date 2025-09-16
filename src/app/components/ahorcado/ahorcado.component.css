@@ -1,0 +1,224 @@
+#game-container
+{
+    height: 820px;
+    width: 1200px;
+    background-color: rgb(0, 0, 0, 0.8);
+    border-radius: 20px;
+    position: relative;
+    margin: 10px 10px 0 10px;
+
+}
+
+svg
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+#principal-container
+{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+h1
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    margin-top: 16px;
+    font-size: clamp(0.5rem, 4vw, 3rem);
+
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+#teclado-container
+{
+    display: flex;
+    
+    height: 200px;
+    position: absolute;
+    width: 610px;
+    bottom: 0;
+    left: 50%;
+    transform:  translateX(-50%);
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+button
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border: none;
+    font-size: 30px;
+    font-weight: 800;
+    height: 55px;
+    width: 55px;
+    border-radius: 10px;
+    border-top: 1px solid lightblue;
+    border-bottom: 1px solid lightblue;
+    cursor: pointer;
+}
+
+button:hover
+{
+    
+     background-color: black;
+    -webkit-text-fill-color: white;
+}
+#ahorcado-container
+{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    margin: 0 auto;
+    width: 700px;
+    height: 250px;
+}
+
+#soporte-ahorcado
+{
+    position: absolute;
+    top: 57px;
+    left: 350px;
+    height: 60px;
+}
+
+#cabeza-ahorcado
+{
+    position: absolute;
+    top: 149px;
+    left: 401px;
+    height: 55px;
+}
+
+#torso-ahorcado
+{
+    position: absolute;
+        top: 203px;
+
+    left: 435px;
+    height: 55px;
+}
+
+#brazo-izquierdo-ahorcado
+{
+    position: absolute;
+    top: 203px;
+
+    left: 373px;
+    height: 55px;
+}
+
+#brazo-derecho-ahorcado
+{
+    position: absolute;
+    top: 205px;
+
+    left: 447px;
+    height: 42px;
+}
+
+#pierna-derecha-ahorcado
+{
+    position: absolute;
+    top: 253px;
+
+    left: 440px;
+    height: 75px;
+}
+
+#pierna-izquierda-ahorcado
+{
+    position: absolute;
+    top: 253px;
+
+    left: 395px;
+    height: 70px;
+}
+
+#palo-ahorcado
+{
+    position: absolute;
+    top: 60px;
+    left: 230px;
+    height: 250px;
+}
+
+#cuerpo-container
+{
+    position: absolute;
+    left: -29px;
+    top: -32px;
+
+}
+
+#logo-pokemon
+{
+    height: 150px;
+    width: 550px;
+    margin-top: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#palabra-adivinar-container
+{
+    display: flex;
+    margin-top: 130px;
+    gap: 20px;
+    
+    justify-content: center;
+    align-items: center;
+}
+
+
+p
+{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+span
+{
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 50px;
+    display: inline-block;
+    border-bottom: 2px solid lightblue;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+
+}
+
+#p-puntaje
+{
+    position: absolute;
+    top: 20px; 
+    right: 0;
+    margin: 0px 32px 16px 16px;
+    background: linear-gradient(90deg, #4EAAFF, #ABE6FA, #2061C0); 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+
+
+}

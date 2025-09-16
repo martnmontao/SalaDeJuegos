@@ -1,0 +1,70 @@
+<div id = "principal-container">
+    <div id = "game-container">
+        <h1>EL AHORCADO</h1>
+        <img src="images/logoPokemon.png" id ="logo-pokemon">
+        <p id = "p-puntaje">PUNTAJE: {{puntaje}}</p>
+        <div id = "ahorcado-container" *ngIf = "!showCorrectCheck && !showIncorrectCheck">
+            <div class = "pieza-ahorcado">
+                <img src="images/paloAhorcado.png" id = "palo-ahorcado">
+                <img src="images/soporteAhorcado.png" id = "soporte-ahorcado">
+                <div id = "cuerpo-container">
+                    
+                    <img src="images/cabeza.png" id = "cabeza-ahorcado" *ngIf = "contadorFallos >= 1">
+                    <img src="images/torso.png" id = "torso-ahorcado" *ngIf = "contadorFallos >= 2">
+                    <img src="images/brazoIzquierdo.png" id = "brazo-izquierdo-ahorcado" *ngIf = "contadorFallos >= 3">
+                    <img src="images/brazoDerecho.png" id = "brazo-derecho-ahorcado" *ngIf = "contadorFallos >= 4">
+                    <img src="images/piernaIzquierda.png" id = "pierna-izquierda-ahorcado" *ngIf = "contadorFallos >= 5">
+                    <img src="images/piernaDerecha.png" id = "pierna-derecha-ahorcado" *ngIf = "contadorFallos >= 6">
+                </div>
+            </div>
+        </div>
+        <div id = "palabra-adivinar-container" *ngIf = "!showCorrectCheck && !showIncorrectCheck">
+            <div class = "letra-adivinar-container" *ngFor = "let letra of pokemonNoAdivinado">
+                <span>{{letra}}</span>
+            </div>
+        </div>
+        <div id = "teclado-container">
+            <div *ngFor = "let tecla of teclasList">
+                <button class = "btn-teclado" [attr.id] = "tecla.id"(click) = "jugarAhorcado(tecla.tecla, tecla.id)">{{tecla.tecla}}</button>
+            </div>
+        </div>
+
+        
+
+        
+        <svg *ngIf = "showCorrectCheck" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8ED3FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17L4 12">
+            <animate 
+            attributeName="stroke-dasharray" 
+            from="0, 100" 
+            to="100, 0" 
+            dur="1.5s" 
+            fill="freeze" />
+        </path>
+        </svg>
+    <svg *ngIf = "showIncorrectCheck" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8ED3FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Primer trazo -->
+  <path d="M6 6L18 18" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate 
+      attributeName="stroke-dashoffset" 
+      from="100" 
+      to="0" 
+      dur="0.8s" 
+      fill="freeze" />
+  </path>
+  <!-- Segundo trazo -->
+  <path d="M18 6L6 18" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate 
+      attributeName="stroke-dashoffset" 
+      from="100" 
+      to="0" 
+      dur="0.8s" 
+      fill="freeze" />
+  </path>
+</svg>
+
+
+        
+    </div>
+
+</div>

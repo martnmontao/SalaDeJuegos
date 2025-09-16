@@ -1,0 +1,24 @@
+<div id = "principal-container">
+<div id = "game-container">
+    <p id = "p-vidas">VIDAS:{{vidas}}</p>
+    <h1>MAYOR O MENOR</h1> 
+    <p id = "p-puntaje">PUNTAJE: {{puntaje}}</p>
+    <div id = "cards-container">
+        <div class="card-container" >
+            <img [src]="cartaVieja.imgFrente" class = "img-carta-vieja">
+            <p id = "p-valor-carta-arriba">{{cartaVieja.valor}}</p>
+            <p id = "p-valor-carta-abajo">{{cartaVieja.valor}}</p>
+        </div>
+  <div class="card-container">
+            <img [src]="imgDetras" id = "img-carta-nueva" *ngIf = "!showImagenCartaNueva">
+            <img [src]="cartaNueva.imgFrente" class = "img-carta-vieja" *ngIf = "showImagenCartaNueva">
+            <p id = "p-valor-carta-arriba" *ngIf = "showImagenCartaNueva">{{cartaNueva.valor}}</p>
+            <p id = "p-valor-carta-abajo" *ngIf = "showImagenCartaNueva">{{cartaNueva.valor}}</p>
+        </div>
+    </div>
+    <div id = "btn-options-container">
+        <button class = "btn-options" (click) = "jugarMayorMenor('<')" *ngIf = "!showImagenCartaNueva">MENOR</button>
+        <button class = "btn-options" (click) = "jugarMayorMenor('>')" *ngIf = "!showImagenCartaNueva">MAYOR</button>
+    </div>
+</div>
+</div>

@@ -1,0 +1,92 @@
+#encuesta-container
+{
+    height: 800px;
+    width: 600px;
+    background-color: rgb(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    margin: -150px auto 20px auto;
+    border-radius: 20px;
+    position: relative;
+}
+
+#encuesta-container form
+{
+    margin: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    
+}
+
+#encuesta-container form label
+{
+    color: white;
+    font-size: 20px;
+    margin: 5px;
+}
+
+.inputs-form
+{
+    height: 45px;
+    padding-left: 5px;
+    border-radius: 10px;
+    width: 500px;
+    margin: 5px;
+    border: none;
+}
+
+.inputs-form:focus
+{
+    outline: none;
+}
+
+#btn-send-form
+{
+    height: 55px;
+    border-radius: 20px;
+    background-color: #2CAAF1;
+    cursor: pointer;
+}
+
+button
+{
+    border: none;
+}
+
+#message-form-error-container
+{
+    height: 300px;
+    width: 600px;
+    background-color: black;
+   
+    position: absolute;
+    
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#message-form-error-container button
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 40px;
+    width: 40px;
+    background-color: transparent;
+    font-weight: 800;
+    border: none;
+    font-size: 30px;
+    color: white;
+}
+
+#message-form-error-container  p
+{
+    color: white;
+    text-align: center;
+    margin-top: 100px;
+
+}

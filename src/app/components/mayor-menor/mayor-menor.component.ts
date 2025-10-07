@@ -18,6 +18,9 @@ export class MayorMenorComponent  implements OnInit{
   contadorVidas: number = 3;
   vidas: string =  "❤️❤️❤️";
   user: any;
+  showCorrectCheck: boolean = false;
+  showIncorrectCheck: boolean = false;
+
 
   constructor(private fsv: FirebaseService)
   {}
@@ -97,7 +100,6 @@ export class MayorMenorComponent  implements OnInit{
         {
 
           this.puntaje++;
-          
         }
         else
         {
@@ -106,10 +108,11 @@ export class MayorMenorComponent  implements OnInit{
       }
       else
       {
-         if(this.cartaNueva.valor < this.cartaVieja.valor)
-        {
-
-          this.puntaje++;
+        if(this.cartaNueva.valor < this.cartaVieja.valor)
+          {
+            
+            this.showCorrectCheck = true;
+            this.puntaje++;
           
         }
         else
@@ -125,9 +128,9 @@ export class MayorMenorComponent  implements OnInit{
         this.showImagenCartaNueva = false
       }, 2000);
       setTimeout(() => {
+        this.showCorrectCheck = false;
         this.cartaVieja = this.cartaNueva;
         this.verificarRepetida();
-        
       }, 2000);
 
       
@@ -136,16 +139,23 @@ export class MayorMenorComponent  implements OnInit{
 
         case 2:
           this.vidas = "❤️❤️";
+          this.showIncorrectCheck = true;
+          
           break;
         case 1:
           this.vidas = "❤️";
+          this.showIncorrectCheck = true;
+          
           break;
         case 0:
           this.vidas = "";
+          this.showIncorrectCheck = true;
           setTimeout(() => {
             this.vidas = "❤️❤️❤️"
             this.contadorVidas = 3;
+            this.showIncorrectCheck = false;
           }, 2000);
+
           const docUser = await this.fsv.getSpecificDoc("email",this.user.email, 'usuarios');
           const necesitaUpdate = await this.fsv.verifyUpdateRank(this.puntaje, docUser, "puntajeMayorMenor");
           let data;
@@ -166,12 +176,16 @@ export class MayorMenorComponent  implements OnInit{
             this.fsv.addDataFirebase(data, 'puntajeMayorMenor');
 
           }
-
-
-
           this.puntaje = 0;
           break;
-      }
+
+        }
+        if(this.showIncorrectCheck)
+        {
+          setTimeout(() => {
+            this.showIncorrectCheck = false;
+          }, 2000);
+        }
 
 
 

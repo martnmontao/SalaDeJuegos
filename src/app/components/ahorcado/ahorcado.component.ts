@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FirebaseService } from '../../servicios/firebase.service';
 import { getAuth } from 'firebase/auth';
 import { doc } from 'firebase/firestore';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-ahorcado',
@@ -15,111 +16,138 @@ export class AhorcadoComponent implements OnInit{
   [
     {
       tecla : "Q",
-      id : "btn-q"
+      id : "btn-q", 
+      disabled: false
     },
     {
       tecla : "W",
-      id : "btn-w"
+      id : "btn-w", 
+      disabled: false
     },
     {
       tecla : "E",
-      id : "btn-e"
+      id : "btn-e", 
+      disabled: false
     },
     {
       tecla : "R",
-      id : "btn-r"
+      id : "btn-r", 
+      disabled: false
     },
     {
       tecla : "T",
-      id : "btn-t"
+      id : "btn-t", 
+      disabled: false
     },
     {
       tecla : "Y",
-      id : "btn-y"
+      id : "btn-y", 
+      disabled: false
     },
     {
       tecla : "U",
-      id : "btn-u"
+      id : "btn-u", 
+      disabled: false
     },
     {
       tecla : "I",
-      id : "btn-i"
+      id : "btn-i", 
+      disabled: false
     },
     {
       tecla : "O",
-      id : "btn-o"
+      id : "btn-o", 
+      disabled: false
     },
     {
       tecla : "P",
-      id : "btn-p"
+      id : "btn-p", 
+      disabled: false
     },
     {
       tecla : "A",
-      id : "btn-a"
+      id : "btn-a", 
+      disabled: false
     },
     {
       tecla : "S",
-      id : "btn-s"
+      id : "btn-s", 
+      disabled: false
     },
     {
       tecla : "D",
-      id : "btn-d"
+      id : "btn-d", 
+      disabled: false
     },
     {
       tecla : "F",
-      id : "btn-f"
+      id : "btn-f", 
+      disabled: false
     },
     {
       tecla : "G",
-      id : "btn-g"
+      id : "btn-g", 
+      disabled: false
     },
     {
       tecla : "H",
-      id : "btn-h"
+      id : "btn-h", 
+      disabled: false
     },
     {
       tecla : "J",
-      id : "btn-j"
+      id : "btn-j", 
+      disabled: false
     },
     {
       tecla : "K",
-      id : "btn-k"
+      id : "btn-k", 
+      disabled: false
     },
     {
       tecla : "L",
-      id : "btn-l"
+      id : "btn-l", 
+      disabled: false
     },
     {
       tecla : "Ñ",
-      id : "btn-ñ"
+      id : "btn-ñ", 
+      disabled: false
     },
     {
       tecla : "Z",
-      id : "btn-z"
+      id : "btn-z", 
+      disabled: false
     },
     {
       tecla : "X",
-      id : "btn-x"
+      id : "btn-x", 
+      disabled: false
     },
     {
       tecla : "C",
-      id : "btn-c"
+      id : "btn-c", 
+      disabled: false
     },
     {
       tecla : "V",
-      id : "btn-v"
+      id : "btn-v", 
+      disabled: false
     },
     {
       tecla : "B",
-      id : "btn-b"
+      id : "btn-b", 
+      disabled: false
     },
     {
       tecla : "N",
-      id : "btn-n"
+      id : "btn-n", 
+      disabled: false
     },
     {
       tecla : "M",
-      id : "btn-m"
+      id : "btn-m", 
+      disabled: false
     }
   ]
   
@@ -131,6 +159,7 @@ export class AhorcadoComponent implements OnInit{
   showKeyBoard:boolean = false;
   showCorrectCheck: boolean = false;
   showIncorrectCheck: boolean = false;
+  
   constructor(private fsv: FirebaseService)
   {
   }
@@ -167,7 +196,7 @@ pokemons = [
   { id: 20, name: "RATICATE" }
 ];
   
-  
+ 
 
   generarPalabraPokemon()
   {
@@ -177,94 +206,85 @@ pokemons = [
   }
 
 
-  async jugarAhorcado(letra: string, idTecla:string)
-  {
-    const btn = document.getElementById(idTecla) as HTMLButtonElement;
-    let contadorAciertos = 0;
-    let flagError = false;
-    
-    this.pokemonAdivinar.forEach((element, index) => 
-    {
-      if(letra == element)
-      {
-        this.pokemonNoAdivinado[index] = element;
-        this.puntaje += 100;   
-        btn.disabled = true;
-        flagError = true;
-      }
-    })
-    if(!flagError)
-    {
-      this.contadorFallos++;
+async jugarAhorcado(tecla) {
+  const btn = document.getElementById(tecla.id) as HTMLButtonElement;
+  let contadorAciertos = 0;
+  let flagError = false;
+
+  this.pokemonAdivinar.forEach((element, index) => {
+    if (tecla.tecla == element) {
+      this.pokemonNoAdivinado[index] = element;
+      this.puntaje += 100;   
+      flagError = true;
     }
-
-    if(this.contadorFallos == 6)
-    { 
-      this.showIncorrectCheck = true;
-      const docUser = await this.fsv.getSpecificDoc("email",this.user.email, 'usuarios');
-      const necesitaUpdate = await this.fsv.verifyUpdateRank(this.puntaje, docUser, "puntajeAhorcado");
-      let data;
-      data = 
-      {
-        idUser: docUser['id'],
-        user: docUser['user'],
-        puntuacion: this.puntaje,
-        fecha: new Date()
-      }
-      if(necesitaUpdate)
-      {
-        
-        this.fsv.update('puntajeAhorcado', "idUser",docUser['id'], data);
-      }
-      else if(necesitaUpdate === false)
-      {
-        this.fsv.addDataFirebase(data, 'puntajeAhorcado');
-
-      }
-        
+  });
 
 
-      setTimeout(() => {
-        this.pokemonNoAdivinado = this.pokemonAdivinar.map(() => "");
-        this.pokemonAdivinar = this.generarPalabraPokemon();
-        console.log(this.pokemonAdivinar)
-        this.contadorFallos = 0;
-        this.puntaje = 0;
-        this.showIncorrectCheck = false;
-
-      }, 2000);
-    }
-    
-    this.pokemonNoAdivinado.forEach(element => 
-    {
-      if(element != "")
-      {
-        contadorAciertos++;
-      }
-    }
-    )
+  btn.disabled = true;
 
 
-    if(contadorAciertos == this.pokemonNoAdivinado.length)
-    {
-
-      this.showCorrectCheck = true;
-      setTimeout(() => {
-        this.pokemonAdivinar = this.generarPalabraPokemon();
-        this.pokemonNoAdivinado = this.pokemonAdivinar.map(() => "");
-        console.log(this.pokemonAdivinar)
-        const buttons = document.getElementsByClassName('btn-teclado') as HTMLCollectionOf<HTMLButtonElement>;
-        Array.from(buttons).forEach((btn) => {
-        btn.disabled = false;
-      this.showCorrectCheck = false;
-
-        });
-      }, 2000);
-      
-    }
-
+  if (!flagError) {
+    this.contadorFallos++;
   }
 
+
+  if (this.contadorFallos == 6) { 
+    this.showIncorrectCheck = true;
+
+    const docUser = await this.fsv.getSpecificDoc("email", this.user.email, 'usuarios');
+    const necesitaUpdate = await this.fsv.verifyUpdateRank(this.puntaje, docUser, "puntajeAhorcado");
+
+    let data = {
+      idUser: docUser['id'],
+      user: docUser['user'],
+      puntuacion: this.puntaje,
+      fecha: new Date()
+    };
+
+    if (necesitaUpdate) {
+      this.fsv.update('puntajeAhorcado', "idUser", docUser['id'], data);
+    } else if (necesitaUpdate === false) {
+      this.fsv.addDataFirebase(data, 'puntajeAhorcado');
+    }
+
+    setTimeout(() => {
+      this.pokemonNoAdivinado = this.pokemonAdivinar.map(() => "");
+      this.pokemonAdivinar = this.generarPalabraPokemon();
+      console.log(this.pokemonAdivinar);
+      this.contadorFallos = 0;
+      this.puntaje = 0;
+      this.showIncorrectCheck = false;
+
+
+      const buttons = document.getElementsByClassName('btn-teclado') as HTMLCollectionOf<HTMLButtonElement>;
+      Array.from(buttons).forEach((btn) => btn.disabled = false);
+
+    }, 2000);
+  }
+  
+
+  this.pokemonNoAdivinado.forEach(element => {
+    if (element != "") {
+      contadorAciertos++;
+    }
+  });
+
+  if (contadorAciertos == this.pokemonNoAdivinado.length) {
+    this.showCorrectCheck = true;
+
+    setTimeout(() => {
+      this.pokemonAdivinar = this.generarPalabraPokemon();
+      this.pokemonNoAdivinado = this.pokemonAdivinar.map(() => "");
+      console.log(this.pokemonAdivinar);
+
+ 
+      const buttons = document.getElementsByClassName('btn-teclado') as HTMLCollectionOf<HTMLButtonElement>;
+      Array.from(buttons).forEach((btn) => btn.disabled = false);
+
+      this.showCorrectCheck = false;
+    }, 2000);
+  }
+}
 
 
 }

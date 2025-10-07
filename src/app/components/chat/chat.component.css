@@ -1,0 +1,157 @@
+#chat-container
+{
+    height: 500px;
+    width: 800px;
+    background-color: rgb(0, 0, 0, 0.75);
+   
+    border-radius: 20px;
+    margin: -140px auto 30px auto;
+}
+
+#head-chat-container
+{
+    display: flex;
+}
+
+p
+{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+#title-chat
+{
+  
+    width: 90%;
+    border-bottom: 2px solid lightblue;
+    color: #9BD7F3;
+    font-size: 36px;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 0px;
+    text-align: center;
+}
+
+#messages-container
+{
+    
+    border-bottom: 2px solid lightblue;
+    height: 75%;
+    margin-top: 0px;
+    overflow-y: scroll;
+
+
+    scrollbar-width: none; 
+   
+    display: flex;
+    flex-direction: column;
+}
+
+#container-input-btn-chat
+{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    border-radius: 20px;
+   
+}
+
+#input-chat
+{
+    width: 70%;
+    height: 50px;
+    margin: 3px 0;
+    border-radius: 20px ;
+    padding-left: 10px;
+    background-color: transparent;
+    border: 2px solid lightblue;
+    color: lightblue;
+    font-size: 20px ;
+}
+
+
+#btn-send-message
+{
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: none;
+    margin-left: 30px;
+    background-image: url('/images/botonEnviar.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+button:hover
+{
+    cursor: pointer;
+}
+
+#input-chat:focus
+{
+    outline: none;
+}
+
+#message-container
+{ 
+    
+    margin: 5px 10px;
+    
+ 
+    font-size: 14px;
+   
+    width: 200px; 
+    white-space: pre-wrap; 
+    display: inline-block;
+    word-wrap: break-word;
+   
+}
+
+
+.mensaje-usuario 
+{
+    align-self: flex-end;
+    background-color: #9BD7F3;
+    position: relative;
+    border-radius: 10px 10px 0 10px;
+  
+}
+
+.mensaje-otro {
+    align-self: flex-start;
+    background-color: #9BD7F3;
+    position: relative;
+    border-radius: 10px 10px 10px 0;
+
+}
+
+#p-message-date
+{
+    
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin-bottom: 0;
+    margin-right: 5px;
+}
+
+#p-user-name
+{
+    text-align: center;
+    width: 100%;
+  
+    margin: 0 ;
+    font-size: 18px;
+    border-bottom: 1px solid black;
+}
+
+
+#p-message
+{
+    padding-left: 5px;
+    font-size: 20px;
+}

@@ -1,0 +1,37 @@
+  <div id = "encuesta-container">
+        <form [formGroup]="formulario">
+            <label>Nombre</label>
+            <input  class = "inputs-form"type="text" formControlName="nombre" placeholder="Nombre" >
+            <label>Apellido</label>
+            <input  class = "inputs-form"type="text" formControlName="apellido"placeholder="Apellido" >
+            <label>Edad</label>
+            <input  class = "inputs-form"type="number" formControlName="edad"placeholder="Edad" >
+            <label>Teléfono</label>
+            <input  class = "inputs-form"type="text" formControlName="telefono"placeholder="Teléfono" >
+            <div style="color: white; font-size: 20px;">
+
+                <label>¿Cuál fue tu juego favorito?</label><br>
+                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Preguntados">Preguntados
+                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="El ahorcado">El ahorcado
+                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Mayor o menor">Mayor o menor
+                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Flappy Bird">Flappy Bird
+            </div>
+            
+            <div style="color: white; font-size: 20px;" formGroupName="juegosConocidos">
+                <label>¿Conocías algunos de estos juegos? Marca cuál conocías.</label><br>
+                <input type="checkbox" formControlName="preguntados" >Preguntados
+                <input type="checkbox" formControlName="ahorcado" >El ahorcado
+                <input type="checkbox" formControlName="mayorMenor" >Mayor o menor
+                <input type="checkbox" formControlName="flappyBird" >Flappy Bird
+            </div>
+            <label>¿Habrá algún juego que te gustaría agregar?</label>
+            <input class = "inputs-form" type="text" formControlName="otroJuego" placeholder="Tu respuesta" >
+            <button id = "btn-send-form" type="submit" (click) = "sendForm()">ENVIAR</button>
+        </form>
+        <div id = "message-form-error-container" *ngIf = "showFormError">
+            <button (click) = "showFormError = false">X</button>
+            <p>{{formError}}</p>
+        </div>
+    </div>
+
+

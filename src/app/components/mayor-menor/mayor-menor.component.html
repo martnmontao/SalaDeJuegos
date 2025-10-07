@@ -1,5 +1,5 @@
 <div id = "principal-container">
-<div id = "game-container">
+<div id = "game-container" >
     <p id = "p-vidas">VIDAS:{{vidas}}</p>
     <h1>MAYOR O MENOR</h1> 
     <p id = "p-puntaje">PUNTAJE: {{puntaje}}</p>
@@ -16,9 +16,40 @@
             <p id = "p-valor-carta-abajo" *ngIf = "showImagenCartaNueva">{{cartaNueva.valor}}</p>
         </div>
     </div>
-    <div id = "btn-options-container">
+    <div id = "btn-options-container" *ngIf = "!showCorrectCheck && !showIncorrectCheck">
         <button class = "btn-options" (click) = "jugarMayorMenor('<')" *ngIf = "!showImagenCartaNueva">MENOR</button>
         <button class = "btn-options" (click) = "jugarMayorMenor('>')" *ngIf = "!showImagenCartaNueva">MAYOR</button>
     </div>
+
+    <svg *ngIf = "showCorrectCheck" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8ED3FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17L4 12">
+            <animate 
+                attributeName="stroke-dasharray" 
+                from="0, 100" 
+                to="100, 0" 
+                dur="1.5s" 
+                fill="freeze" />
+        </path>
+    </svg>
+    <svg *ngIf = "showIncorrectCheck" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#8ED3FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ 
+        <path d="M6 6L18 18" stroke-dasharray="100" stroke-dashoffset="100">
+        <animate 
+            attributeName="stroke-dashoffset" 
+            from="100" 
+            to="0" 
+            dur="0.8s" 
+            fill="freeze" />
+        </path>
+
+        <path d="M18 6L6 18" stroke-dasharray="100" stroke-dashoffset="100">
+        <animate 
+            attributeName="stroke-dashoffset" 
+            from="100" 
+            to="0" 
+            dur="0.8s" 
+            fill="freeze" />
+        </path>
+    </svg>
 </div>
 </div>

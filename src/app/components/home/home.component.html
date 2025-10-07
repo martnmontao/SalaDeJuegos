@@ -1,9 +1,8 @@
 <div id = "principal-container">
     <div id ="head-home-container">
         <div class ="head-btn-container">
-            
-            <button class = "btn-head" id = "btn-show-rank"  (click) = "showContainer('rank'); selectGame('')"></button>
-            <button class = "btn-head" id = "btn-show-chat" (click) = "showContainer('chat'); selectGame('')"></button>
+            <button class = "btn-head" id = "btn-show-rank"  (click) = "selectGame('ranking'); scrollToBottom()"></button>
+            <button class = "btn-head" id = "btn-show-chat" (click) = "selectGame('chat'); scrollToBottom()"></button>
             <button  class = "btn-head" id = "btn-show-options"  (click) = "showContainer('options'); selectGame('')"></button>
         </div>
         <h1>SALA DE JUEGOS</h1> 
@@ -20,96 +19,18 @@
         </div>; 
     </div>
 
-    <div id = "chat-container" *ngIf = "showChat">
-        <div id = "head-chat-container">
-            <h2 id = "title-chat">SALA</h2>
-            <button id = "btn-close-chat" (click) = "showContainer('chat')">X</button>
-        </div>
-        <div id = "messages-container"  #chatContainer> 
-            <div id = "message-container" *ngFor = "let mensaje of mensajes" [ngClass]="{'mensaje-usuario': mensaje.userId === usuarioActualId,'mensaje-otro': mensaje.userId !== usuarioActualId}" class="mensaje">
-                <p id = "p-user-name">{{mensaje.user}}</p>
-                <p id = "p-message">{{mensaje.mensaje}}</p>
-                <p id = "p-message-date">{{ mensaje.fecha | date: 'dd/MM/yy hh:mm a' }}</p>
-                
-            </div>
-        </div>
-        <div id = "container-input-btn-chat">
-            <input type="text" id = "input-chat" placeholder="Mensaje" autocomplete="off" [(ngModel)] = "mensaje">
-            <button id = "btn-send-message" (click) = "sendMessage()"></button>
-        </div>
-    </div>
+
     
-    <div id = "ranking-container" *ngIf = "showRank">
-        <button class = "option-select" style = "border-radius: 20px 20px 0 0;"(click) = "toggleRankingOptions()">{{optionsRank}} 🔽</button>
-        <div id = "head-ranking-container" [class.visible]="showOptionsRanking">
-            <button class="option-select" (click) = "prepareRankList('puntajeAhorcado'); toggleRankingOptions()">EL AHORCADO</button>
-            <button class="option-select" (click) = "prepareRankList('puntajeMayorMenor'); toggleRankingOptions()">MAYOR O MENOR</button>
-            <button class="option-select" (click) = "prepareRankList('puntajePreguntados'); toggleRankingOptions()">PREGUNTADOS</button>
-            <button class="option-select" (click) = "prepareRankList('puntajeFlappyBird'); toggleRankingOptions()">FLAPPY BIRD</button>
-        </div>
-        <div id = "scores-container">
-            <div style="display: flex; justify-content: space-evenly; border-bottom: 2px solid lightblue;">
-                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Usuario</p></div>
-                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Puntuación</p></div>
-                <div style=" width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Fecha</p></div>
-            </div>
-            <div class = "score" *ngFor = "let score of rankList">
-                 <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{score.user}}</p></div>
-                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{score.puntuacion}}</p></div>
-                <div style=" width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{ score.fecha | date: 'dd/MM/yy' }}</p> </div>
-            </div> 
-        </div>
-    </div>
+   
     
     <div id="options-container-logout" *ngIf = "showOptions">
         <button class = "btn-options-logout" (click) = "logOut()">Cerrar sesión</button>
-        <button class = "btn-options-logout" (click) = "showContainer('quienSoy')">Sobre mí</button> 
-        <button class = "btn-options-logout" style="border-radius: 0 0 20px 20px;" (click) = "showContainer('form')">Formulario</button> 
-    </div>
+        <button class = "btn-options-logout" (click) = "selectGame('quiensoy'); scrollToBottom()">Sobre mí</button> 
+        <button class = "btn-options-logout" style="border-radius: 0 0 20px 20px;" (click) = "selectGame('formulario'); scrollToBottom()">Formulario</button> 
+    </div>  
 
 
-    <div id = "encuesta-container" *ngIf = "showForm">
-        <form [formGroup]="formulario">
-            <label>Nombre</label>
-            <input  class = "inputs-form"type="text" formControlName="nombre" placeholder="Nombre" >
-            <label>Apellido</label>
-            <input  class = "inputs-form"type="text" formControlName="apellido"placeholder="Apellido" >
-            <label>Edad</label>
-            <input  class = "inputs-form"type="number" formControlName="edad"placeholder="Edad" >
-            <label>Teléfono</label>
-            <input  class = "inputs-form"type="text" formControlName="telefono"placeholder="Teléfono" >
-            <div style="color: white; font-size: 20px;">
-
-                <label>¿Cuál fue tu juego favorito?</label><br>
-                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Preguntados">Preguntados
-                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="El ahorcado">El ahorcado
-                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Mayor o menor">Mayor o menor
-                <input type="radio" formControlName="juegoFavorito" name = "juegoFavorito" value="Flappy Bird">Flappy Bird
-            </div>
-            
-            <div style="color: white; font-size: 20px;" formGroupName="juegosConocidos">
-                <label>¿Conocías algunos de estos juegos? Marca cuál conocías.</label><br>
-                <input type="checkbox" formControlName="preguntados" >Preguntados
-                <input type="checkbox" formControlName="ahorcado" >El ahorcado
-                <input type="checkbox" formControlName="mayorMenor" >Mayor o menor
-                <input type="checkbox" formControlName="flappyBird" >Flappy Bird
-            </div>
-            <label>¿Habrá algún juego que te gustaría agregar?</label>
-            <input class = "inputs-form" type="text" formControlName="otroJuego" placeholder="Tu respuesta" >
-            <button id = "btn-send-form" type="submit" (click) = "sendForm()">ENVIAR</button>
-        </form>
-    </div>
-
-    <div id = "message-form-error-container" *ngIf = "showFormError">
-        <button (click) = "showFormErrorContainer()">X</button>
-        <p>{{formError}}</p>
-    </div>
-
-    <app-quiensoy *ngIf = "showAboutMe"></app-quiensoy>
-    <app-ahorcado *ngIf = "showAhorcado"></app-ahorcado>
-    <app-mayor-menor  *ngIf = "showMayorMenor"></app-mayor-menor>
-    <app-preguntados *ngIf = "showPreguntados"></app-preguntados>
-    <app-flappy-bird *ngIf = "showFlappyBird"></app-flappy-bird>
-
+    <router-outlet></router-outlet>
 
 </div>
+

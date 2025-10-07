@@ -1,0 +1,21 @@
+ <div id = "ranking-container">
+        <button class = "option-select" style = "border-radius: 20px 20px 0 0;"(click) = "toggleRankingOptions()">{{optionsRank}} 🔽</button>
+        <div id = "head-ranking-container" [class.visible]="showOptionsRanking">
+            <button class="option-select" (click) = "prepareRankList('puntajeAhorcado'); toggleRankingOptions()">EL AHORCADO</button>
+            <button class="option-select" (click) = "prepareRankList('puntajeMayorMenor'); toggleRankingOptions()">MAYOR O MENOR</button>
+            <button class="option-select" (click) = "prepareRankList('puntajePreguntados'); toggleRankingOptions()">PREGUNTADOS</button>
+            <button class="option-select" (click) = "prepareRankList('puntajeFlappyBird'); toggleRankingOptions()">FLAPPY BIRD</button>
+        </div>
+        <div id = "scores-container">
+            <div style="display: flex; justify-content: space-evenly; border-bottom: 2px solid lightblue;">
+                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Usuario</p></div>
+                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Puntuación</p></div>
+                <div style=" width: 100%; display: flex; justify-content: center;"><p class = "p-ranking" >Fecha</p></div>
+            </div>
+            <div class = "score" *ngFor = "let score of rankList">
+                 <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{score.user}}</p></div>
+                <div style="border-right: 2px solid lightblue; width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{score.puntuacion}}</p></div>
+                <div style=" width: 100%; display: flex; justify-content: center;"><p class = "p-ranking">{{ score.fecha | date: 'dd/MM/yy' }}</p> </div>
+            </div> 
+        </div>
+    </div>
